@@ -21,7 +21,7 @@ export const supportEmail = 'jayjonesdevelopment@gmail.com'
  */
 export const links = {
   appStore: '/#get',
-  login: 'https://dialinyour.coffee',
+  login: 'https://app.dialinyour.coffee',
   androidWaitlist: '/#get',
   contact: `mailto:${supportEmail}`,
   changelog: '/#get',
