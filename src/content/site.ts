@@ -193,7 +193,9 @@ export const sharing = {
       { label: 'Grind', value: '24 clicks' },
       { label: 'Time', value: '2:45' },
     ],
-    url: 'dialed.app/r/kenya-v60',
+    // Matches a real share link: PUBLIC_BASE_URL/r/:slug, printed without the
+    // scheme the way the app's own share sheet prints it.
+    url: 'app.dialinyour.coffee/r/kenya-v60',
   },
   metrics: [
     { value: '21', label: 'day streak' },
