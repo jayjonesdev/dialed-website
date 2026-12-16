@@ -25,7 +25,7 @@ const SupportLink = () => <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
 export const privacyDoc: LegalDoc = {
   title: 'Privacy Policy',
   intro:
-    'Dialed is a coffee brewing app. Most of it runs entirely on your iPhone. This page explains exactly what leaves your device, when, and why.',
+    'Dialed is a coffee brewing app. Most of it runs entirely on your iPhone. This page explains exactly what leaves your device, when, and why. Last updated 16 December 2026.',
   sections: [
     {
       heading: 'Using Dialed without an account',
@@ -80,15 +80,32 @@ export const privacyDoc: LegalDoc = {
             beans, gear, maintenance tasks, and the photos you attach to them.
           </p>
           <p>
-            Records are stored in a MongoDB Atlas database. Photos are stored as files in Cloudflare
-            R2 and are retrieved by your app through short-lived, signed links. Both are accessible
-            only to your account.
+            Our servers run on Render. Records are stored in a MongoDB Atlas database. Photos are
+            stored as files in Cloudflare R2 and are retrieved by your app through short-lived,
+            signed links. Both are accessible only to your account.
           </p>
           <p>
             Deleting a record in the app deletes it on the server. A marker is kept for up to 90
             days so your other devices learn about the deletion, then it is removed permanently.
           </p>
+          <p>
+            If you sign in at app.dialinyour.coffee, the web app reads and writes the same records
+            through the same servers. It keeps a working copy in your browser's storage. Signing
+            out from Settings clears it; if your session simply expires, the copy stays in that
+            browser until you, or someone else, next signs in there.
+          </p>
         </>
+      ),
+    },
+    {
+      heading: 'Backup files',
+      body: (
+        <p>
+          Anyone can save a backup of their library from Settings in the app. The file is created on
+          your iPhone and saved wherever you choose, such as the Files app or iCloud Drive. It
+          contains your recipes, brews, beans, gear and maintenance tasks, but not photos. We never
+          receive it; where you keep it, and who can read it there, is up to you.
+        </p>
       ),
     },
     {
@@ -124,8 +141,10 @@ export const privacyDoc: LegalDoc = {
       body: (
         <>
           <p>
-            Dialed+ is sold through the App Store. Apple handles the payment; we never see your
-            card, billing address or Apple Account details.
+            Dialed+ is sold through the App Store in the app and through Stripe on the web. Apple or
+            Stripe handles the payment; we never see your card number, billing address or Apple
+            Account details. For a web purchase, Stripe tells us the customer and subscription
+            identifiers, the plan, its status and its renewal date, and we store those.
           </p>
           <p>
             Apple sends us a signed record of the transaction so we know whether your subscription
@@ -142,9 +161,31 @@ export const privacyDoc: LegalDoc = {
           If you publish a recipe as a share link, the details on that recipe card become readable
           by anyone who has the link. Share pages are marked so search engines do not index them,
           but they are not otherwise protected — treat a share link as public. Share pages contain
-          only the recipe: no name, email or account details. Deleting your account removes every
-          share page you published; to take a single one down sooner, contact us.
+          only the recipe: no name, email or account details. You can unpublish a share page at any
+          time from the recipe's share sheet. Asking to delete your account takes every share page
+          you published offline at once.
         </p>
+      ),
+    },
+    {
+      heading: 'Brew review links',
+      body: (
+        <>
+          <p>
+            Dialed+ members can send a friend a link asking how a cup tasted. The page behind the
+            link shows that brew's details, the first name of the person asking and, if the member
+            entered one, the name of the person they sent it to. Whoever opens
+            it can leave a rating, flavour notes, a comment, a name and a photo of the cup, without
+            an account. What they submit is stored with the member's account and shown to the
+            member in the app.
+          </p>
+          <p>
+            A link stops accepting answers after 30 days, but the page stays readable until the
+            member revokes the link, deletes that brew, or asks to delete their account — any of
+            which takes it offline at once. A reviewer who wants their answer removed can contact
+            us.
+          </p>
+        </>
       ),
     },
     {
@@ -172,16 +213,30 @@ export const privacyDoc: LegalDoc = {
       body: (
         <>
           <p>
-            You can delete your account from Settings inside the app. Doing so permanently removes
-            your account record, your synced recipes, brews, beans, gear and maintenance tasks, your
-            stored photos, your saved AI results, your published share pages and your subscription
-            records from our servers. We also ask Apple to revoke the Sign in with Apple token that
-            connected you to Dialed.
+            You can delete your account from Settings inside the app. When you do, you are signed
+            out everywhere, the account is locked, and your share pages and review links stop
+            working straight away. About 30 days later (deletions run once a day) we permanently
+            remove your account record, your
+            synced recipes, brews, beans, gear and maintenance tasks, your stored photos, your saved
+            AI results and usage counts, your share pages, your review links and their answers, and
+            your subscription records from our servers, and delete your customer record at Stripe
+            if you ever bought on the web. Stripe and Apple may keep records of past payments where
+            the law requires them to. We also ask Apple to revoke the Sign in with Apple token that
+            connected you to Dialed. If a step fails — a storage or payment provider is unreachable,
+            say — we retry it the next day rather than leave anything behind.
+          </p>
+          <p>
+            If you change your mind, sign in again before then and the deletion is cancelled with
+            nothing lost. A web subscription that was renewing starts renewing again; one you had
+            already cancelled stays cancelled.
           </p>
           <p>
             Anything stored locally on your iPhone stays on your iPhone until you delete the app.
-            Deleting your account does not cancel your App Store subscription — cancel that in the
-            App Store.
+            Deleting your account does not cancel an App Store subscription — cancel that in the
+            App Store. A subscription bought on the web through Stripe stops renewing when you ask
+            to delete your account, keeps working until the end of the period you paid for, and is
+            cancelled when the account is removed. Time left on it at that point is not
+            refunded.
           </p>
         </>
       ),
@@ -218,7 +273,7 @@ export const privacyDoc: LegalDoc = {
 export const termsDoc: LegalDoc = {
   title: 'Terms of Use',
   intro:
-    'These terms cover your use of the Dialed iPhone app and the Dialed+ subscription. Using the app means you accept them.',
+    'These terms cover your use of the Dialed iPhone app, the Dialed web app and the Dialed+ subscription. Using either means you accept them. Last updated 16 December 2026.',
   sections: [
     {
       heading: 'Your licence',
@@ -248,8 +303,9 @@ export const termsDoc: LegalDoc = {
       body: (
         <>
           <p>
-            Recipes, brew logging, beans, gear, maintenance reminders, activity statistics and
-            sharing are free, and work without an account.
+            Recipes, brew logging, beans, gear, maintenance reminders, activity statistics, sharing
+            and backup files are free, and work without an account. Publishing a share link needs a
+            free account.
           </p>
           <p>
             Dialed+ is an optional subscription that unlocks the AI features, photo attachments, and
@@ -263,8 +319,10 @@ export const termsDoc: LegalDoc = {
       body: (
         <>
           <p>
-            Dialed+ is offered as a monthly or annual auto-renewing subscription, sold and billed
-            through your App Store account at the price shown in the app at the time of purchase.
+            Dialed+ is offered as a monthly or annual auto-renewing subscription. In the app it is
+            sold and billed through your App Store account; on the web it is sold and billed through
+            Stripe. Either way you pay the price shown at the time of purchase, and the rules below
+            apply. Where they differ, the App Store's rules govern App Store purchases.
           </p>
           <ul>
             <li>
@@ -275,18 +333,20 @@ export const termsDoc: LegalDoc = {
               Your account is charged for renewal within 24 hours before the current period ends.
             </li>
             <li>
-              Any free trial period offered applies to new subscribers only. If you have used a
-              trial for Dialed+ before, you will be charged when you subscribe.
+              New subscribers may be offered a free trial, currently 3 days. A trial applies to new
+              subscribers only. If you have used a trial for Dialed+ before, you will be charged
+              when you subscribe.
             </li>
             <li>Unused time in a free trial is forfeited when you buy a subscription.</li>
             <li>
-              Manage or cancel your subscription in the App Store's subscription settings. Deleting
-              the app does not cancel it.
+              Manage or cancel an App Store subscription in the App Store's subscription settings,
+              and a web subscription from Settings in the web app. Deleting the app does not cancel
+              either.
             </li>
           </ul>
           <p>
-            Refunds are handled by Apple under the App Store Terms of Service; we cannot issue them
-            directly.
+            Refunds for App Store purchases are handled by Apple under the App Store Terms of
+            Service; we cannot issue them directly. For web purchases, contact us.
           </p>
         </>
       ),
@@ -346,9 +406,11 @@ export const termsDoc: LegalDoc = {
       heading: 'Ending the agreement',
       body: (
         <p>
-          You can stop using Dialed at any time and delete your account from within the app. We may
-          suspend or end access if these terms are breached in a way that harms the service or other
-          people.
+          You can stop using Dialed at any time and delete your account from within the app. The
+          account is removed about 30 days after you ask, and signing in again before then cancels
+          the deletion. A web subscription stops renewing when you ask and ends when the account is
+          removed, without a refund for unused time. We may suspend or end access if these terms are breached in a way that harms the
+          service or other people.
         </p>
       ),
     },
