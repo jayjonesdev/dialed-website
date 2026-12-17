@@ -49,8 +49,8 @@ export const privacyDoc: LegalDoc = {
       body: (
         <>
           <p>
-            An account is only required to buy Dialed+ and to use the features it unlocks. Accounts
-            are created with Sign in with Apple. From that we receive and store:
+            An account is needed only to publish share links, to use the free monthly AI recipe,
+            and to buy and use Dialed+. Accounts are created with Sign in with Apple. From that we receive and store:
           </p>
           <ul>
             <li>The stable, app-specific user identifier Apple issues for you.</li>
@@ -113,10 +113,11 @@ export const privacyDoc: LegalDoc = {
       body: (
         <>
           <p>
-            Dialed+ includes features that generate text: recipe generation, reading a bag label
-            from a photo, finding a roaster's website, gear guides, dial-in suggestions and machine
-            shot profiles. To produce a result, the relevant information is sent from our servers to
-            Anthropic's API:
+            Dialed's AI features generate text: recipe generation, reading a bag label from a photo,
+            finding a roaster's website, gear guides, dial-in suggestions and machine shot profiles.
+            Recipe generation is open to every signed-in account (one recipe a month free, ten a
+            month with Dialed+); the rest are part of Dialed+. To produce a result, the relevant
+            information is sent from our servers to Anthropic's API:
           </p>
           <ul>
             <li>
@@ -158,11 +159,16 @@ export const privacyDoc: LegalDoc = {
       heading: 'Recipe share links',
       body: (
         <p>
-          If you publish a recipe as a share link, the details on that recipe card become readable
-          by anyone who has the link. Share pages are marked so search engines do not index them,
+          If you publish a recipe as a share link, the recipe becomes readable by anyone who has the
+          link: what the share page shows, plus the other brewing details saved on it (such as
+          machine, filter, basket and water, and the reasoning behind an AI-generated recipe), which
+          the apps use to save a copy. Share pages are marked so search engines do not index them,
           but they are not otherwise protected — treat a share link as public. Share pages contain
-          only the recipe: no name, email or account details. You can unpublish a share page at any
-          time from the recipe's share sheet. Asking to delete your account takes every share page
+          only the recipe: no name, email or account details. Anyone with the link can also open
+          it in the Dialed app (or, for Dialed+ members, the web app) and save a copy of the recipe
+          to their own library; a
+          saved copy is theirs, and unpublishing your page does not remove it. You can unpublish a
+          share page at any time from the recipe's share sheet. Asking to delete your account takes every share page
           you published offline at once.
         </p>
       ),
@@ -305,11 +311,12 @@ export const termsDoc: LegalDoc = {
           <p>
             Recipes, brew logging, beans, gear, maintenance reminders, activity statistics, sharing
             and backup files are free, and work without an account. Publishing a share link needs a
-            free account.
+            free account, which also includes one AI-generated recipe a month.
           </p>
           <p>
-            Dialed+ is an optional subscription that unlocks the AI features, photo attachments, and
-            cloud backup and sync. An account is required to buy it.
+            Dialed+ is an optional subscription that unlocks ten AI-generated recipes a month, the
+            other AI features, photo attachments, and cloud backup and sync. An account is required
+            to buy it.
           </p>
         </>
       ),
@@ -371,7 +378,8 @@ export const termsDoc: LegalDoc = {
             Your recipes, brew logs, notes and photos are yours. You keep all rights to them. You
             grant us only the permission needed to store, back up and display that content back to
             you, and — for a recipe you choose to publish as a share link — to display that recipe
-            publicly at its link until you unpublish it.
+            publicly at its link until you unpublish it, and to let anyone with the link save a copy
+            of it to their own Dialed library.
           </p>
           <p>
             Do not publish content you do not have the right to share, or content that is unlawful
