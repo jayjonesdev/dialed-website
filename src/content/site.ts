@@ -129,7 +129,7 @@ export const maintenanceStatus = {
 export const ai = {
   eyebrow: '✦ DIALED+ AI',
   heading: 'Help with the part that takes six cups.',
-  lede: 'Six AI features, all behind Dialed+. Every one of them reads your actual bean, gear and recent brews, so a suggestion comes back as a setting on your grinder rather than generic advice. The free app makes no API calls at all.',
+  lede: 'Six AI features in Dialed+, and one AI recipe a month free with an account. Every one of them reads your actual bean, gear and recent brews, so a suggestion comes back as a setting on your grinder rather than generic advice.',
 }
 
 /*
@@ -208,7 +208,7 @@ export const sharing = {
 export const pricing = {
   eyebrow: 'PRICING',
   heading: 'Free where it counts.',
-  lede: 'Recipes, logging, beans, gear and sharing cost nothing. Membership buys three things: the AI features, photos and cloud sync.',
+  lede: 'Recipes, logging, beans, gear and sharing cost nothing, and a free account gets one AI recipe a month. Membership buys three things: more AI, photos and cloud sync.',
   free: {
     label: 'FREE',
     price: '$0',
@@ -220,7 +220,8 @@ export const pricing = {
       'Gear list and maintenance reminders',
       'Activity, streaks and history',
       'Heuristic dial-in advice after every brew',
-      'Sharing as card, image or text',
+      'Sharing as card, image, text or a link friends can save',
+      'One AI-generated recipe a month (free account)',
     ],
     cta: 'Download Dialed',
   },
@@ -228,7 +229,7 @@ export const pricing = {
     label: 'DIALED+',
     perks: [
       'Everything in Free',
-      'Six AI features, including recipe generation and AI dial-in',
+      'Ten AI-generated recipes a month, plus AI dial-in and four more AI features',
       'Machine shot profiles for GaggiMate, Gaggiuino, Decent and Meticulous',
       'Photos on bags, cups and share cards',
       'Identify beans from a photo of the label',
@@ -270,11 +271,11 @@ export const billingPlans: Record<Billing, {
 export const faqs = [
   {
     q: 'Do I need an account to use it?',
-    a: 'No. Everything works on the device out of the box, stored locally. An account only comes into it if you want Dialed+ cloud backup and sync.',
+    a: 'No. Everything works on the device out of the box, stored locally, and you can save recipes friends send you. A free account adds share links and one AI recipe a month; Dialed+ adds cloud backup, sync and more AI.',
   },
   {
     q: 'What exactly does Dialed+ unlock?',
-    a: 'Three things. The six AI features (recipe generation, AI dial-in, machine shot profiles and more), photos on bags, cups and share cards, including identifying beans from a photo of the label, and cloud backup with sync across your devices. Recipes, logging, beans, gear, activity and sharing are free and uncapped.',
+    a: 'Three things. The six AI features (ten AI-generated recipes a month, AI dial-in, machine shot profiles and more; a free account gets one AI recipe a month), photos on bags, cups and share cards, including identifying beans from a photo of the label, and cloud backup with sync across your devices. Recipes, logging, beans, gear, activity and sharing are free and uncapped.',
   },
   {
     q: 'Which brew methods are covered?',
