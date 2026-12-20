@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Container } from '../ui/Container'
+import { Eyebrow } from '../ui/Eyebrow'
 import { faqs } from '../content/site'
 import styles from './Faq.module.css'
 
@@ -13,6 +14,7 @@ export function Faq() {
 
   return (
     <Container narrow className={styles.section} id="faq">
+      <Eyebrow className={styles.eyebrow}>FAQ</Eyebrow>
       <h2 className={styles.heading}>Questions</h2>
       <div className={styles.list}>
         {faqs.map((faq, index) => {

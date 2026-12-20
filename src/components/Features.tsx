@@ -2,13 +2,7 @@ import { Container } from '../ui/Container'
 import { Eyebrow } from '../ui/Eyebrow'
 import { PhoneShot } from '../ui/PhoneShot'
 import { cx } from '../ui/cx'
-import {
-  features,
-  maintenanceStatus,
-  recipeFacets,
-  suggestCard,
-  type FeatureExtra,
-} from '../content/site'
+import { dialInCard, features, recipeFacets, type FeatureExtra } from '../content/site'
 import styles from './Features.module.css'
 
 function Extra({ kind }: { kind: FeatureExtra }) {
@@ -25,23 +19,14 @@ function Extra({ kind }: { kind: FeatureExtra }) {
         </div>
       )
 
-    case 'suggest':
+    case 'dialin':
       return (
-        <div className={styles.suggest}>
-          <div className={styles.suggestHead}>
-            <span className={styles.suggestLabel}>{suggestCard.label}</span>
-            <span className={styles.suggestPill}>{suggestCard.pill}</span>
+        <div className={styles.callout}>
+          <div className={styles.calloutHead}>
+            <span className={styles.calloutLabel}>{dialInCard.label}</span>
+            <span className={styles.calloutPill}>{dialInCard.pill}</span>
           </div>
-          <p className={styles.suggestBody}>{suggestCard.body}</p>
-        </div>
-      )
-
-    case 'maintenance':
-      return (
-        <div className={styles.status}>
-          <span className={styles.statusDot} />
-          <span className={styles.statusText}>{maintenanceStatus.text}</span>
-          <span className={styles.statusLink}>{maintenanceStatus.link}</span>
+          <p className={styles.calloutBody}>{dialInCard.body}</p>
         </div>
       )
 
@@ -54,7 +39,7 @@ export function Features() {
   return (
     <Container id="features">
       {features.map((feature) => (
-        <section key={feature.eyebrow} className={styles.row}>
+        <section key={feature.id} id={feature.id} className={styles.row}>
           <div>
             <Eyebrow>{feature.eyebrow}</Eyebrow>
             <h2 className={styles.heading}>{feature.heading}</h2>

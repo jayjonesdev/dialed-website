@@ -117,38 +117,6 @@
   margin-top: 20px;
 }
 
-.metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 11px;
-  margin-top: 11px;
-}
-
-.metric {
-  border: 1px solid var(--dark-line);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-
-.metricValue {
-  font-family: var(--fd);
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.metricLabel {
-  font-size: 11.5px;
-  opacity: 0.65;
-  margin-top: 2px;
-}
-
-.caption {
-  font-size: 13px;
-  opacity: 0.6;
-  margin-top: 14px;
-  line-height: 1.55;
-}
-
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: 1fr;

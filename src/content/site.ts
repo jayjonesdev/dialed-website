@@ -3,6 +3,7 @@ import appLog from '../assets/app-log-blue.png'
 import appDetail from '../assets/app-detail-blue.png'
 import appBeans from '../assets/app-beans-blue.png'
 import appGear from '../assets/app-gear-blue.png'
+import appActivity from '../assets/app-activity-blue.png'
 
 export const siteUrl = 'https://dialinyour.coffee'
 
@@ -40,7 +41,7 @@ export const legalJurisdiction = 'the State of Illinois, USA'
 export const legalLastUpdated = '19 August 2026'
 
 export const nav = [
-  { label: 'FEATURES', href: '/#features' },
+  { label: 'HOW IT WORKS', href: '/#how' },
   { label: 'AI', href: '/#ai' },
   { label: 'SHARING', href: '/#sharing' },
   { label: 'PRICING', href: '/#pricing' },
@@ -51,19 +52,52 @@ export const hero = {
   eyebrow: 'COFFEE RECIPES · BREW LOG · BEANS · GEAR',
   heading: 'Every cup you dialed in, written down.',
   lede: 'Dialed keeps your recipes, beans, gear and every brew you log in one place: dose, grind, water, time and how it actually tasted. Espresso or pour over, the next cup starts from what already worked.',
-  fine: ['Recipes, logging and gear are free, forever.', 'Photos and cloud sync from $19.99 a year.'],
+  fine: ['Recipes, logging and gear are free, forever.', 'AI, photos and cloud sync with Dialed+, from $19.99 a year.'],
   images: {
     front: { src: appRecipes, alt: 'Recipe list in Dialed' },
     back: { src: appLog, alt: 'Logging a brew in Dialed' },
   },
 }
 
-export const methods = ['ESPRESSO', 'POUR OVER', 'AEROPRESS', 'CHEMEX', 'FRENCH PRESS']
+/** Cased as they read mid-sentence, under the how-it-works steps. */
+export const methods = ['espresso', 'pour over', 'AeroPress', 'Chemex', 'French press', 'cold brew']
+
+/*
+ * The loop the app is built around, in the order you live it. Each step links
+ * to the section that shows it, so the page reads as one walk through the app
+ * rather than a list of screens.
+ */
+export const how = {
+  eyebrow: 'HOW IT WORKS',
+  heading: 'Bag in, better cup out.',
+  steps: [
+    {
+      n: '01',
+      title: 'Add the bag',
+      body: 'Type it in or photograph the label. Days off roast count themselves.',
+      href: '#beans',
+    },
+    {
+      n: '02',
+      title: 'Start from a recipe',
+      body: 'Your own numbers, or one generated for this bag, method and grinder.',
+      href: '#recipes',
+    },
+    {
+      n: '03',
+      title: 'Brew, log, change one thing',
+      body: 'Log the cup in seconds and get one adjustment for the next one.',
+      href: '#logging',
+    },
+  ],
+}
 
 /** Which supporting element sits under a feature row's copy. */
-export type FeatureExtra = 'facets' | 'suggest' | 'maintenance' | null
+export type FeatureExtra = 'facets' | 'dialin' | null
 
 export type Feature = {
+  /** Anchor the how-it-works steps link to. */
+  id: string
   eyebrow: string
   heading: string
   body: string
@@ -75,23 +109,8 @@ export type Feature = {
 
 export const features: Feature[] = [
   {
-    eyebrow: 'RECIPES',
-    heading: 'A recipe holds every variable, not just the ratio.',
-    body: 'Dose and yield, grinder and clicks, filter, water build, TDS, temperature, time. Tasting notes and the last few brews sit right underneath, so you can see what you changed and whether it helped.',
-    image: { src: appDetail, alt: 'Recipe detail screen' },
-    imageSide: 'right',
-    extra: 'facets',
-  },
-  {
-    eyebrow: 'LOGGING',
-    heading: 'Log a brew before the cup cools.',
-    body: "Method, beans, dose, yield. Tap a ratio and the water figure follows your dose. Everything else (grinder, filter, water, temperature) hides behind one line until the day you're actually chasing something.",
-    image: { src: appLog, alt: 'Log a brew screen' },
-    imageSide: 'left',
-    extra: 'suggest',
-  },
-  {
-    eyebrow: 'BEANS',
+    id: 'beans',
+    eyebrow: '01 · BEANS',
     heading: 'The shelf, with roast dates you can trust.',
     body: 'Roaster, origin, process, roast level, your rating and how much of the bag is left. Days off roast are counted for you, so a flat cup usually explains itself. Photograph the bag and Dialed reads the label — roaster, origin, process, tasting notes — instead of you typing it.',
     image: { src: appBeans, alt: 'Beans shelf screen' },
@@ -99,12 +118,22 @@ export const features: Feature[] = [
     extra: null,
   },
   {
-    eyebrow: 'GEAR & UPKEEP',
-    heading: 'It tells you when the machine is due.',
-    body: 'Backflush, descale, burr clean, filter cartridge. Set an interval once and Dialed nags you on schedule. Each piece of gear also shows how many of your recipes depend on it, which is a quick answer to whether it earns its counter space.',
-    image: { src: appGear, alt: 'Gear and maintenance screen' },
+    id: 'recipes',
+    eyebrow: '02 · RECIPES',
+    heading: 'A recipe holds every variable, not just the ratio.',
+    body: 'Dose and yield, grinder and clicks, filter, water build, TDS, temperature, time. Tasting notes and the last few brews sit right underneath, so you can see what you changed and whether it helped.',
+    image: { src: appDetail, alt: 'Recipe detail screen' },
     imageSide: 'left',
-    extra: 'maintenance',
+    extra: 'facets',
+  },
+  {
+    id: 'logging',
+    eyebrow: '03 · LOG & DIAL IN',
+    heading: 'Log a brew before the cup cools.',
+    body: "Method, beans, dose, yield. Tap a ratio and the water figure follows your dose. Everything else (grinder, filter, water, temperature) hides behind one line until the day you're actually chasing something.",
+    image: { src: appLog, alt: 'Log a brew screen' },
+    imageSide: 'right',
+    extra: 'dialin',
   },
 ]
 
@@ -115,21 +144,39 @@ export const recipeFacets = [
   { label: 'HISTORY', value: 'Recent brews per recipe' },
 ]
 
-export const suggestCard = {
-  label: '✦ SUGGEST A RECIPE',
-  pill: 'DIALED+',
-  body: 'New bag, no idea where to start? Dialed reads the roast level, process and origin, then fills the form with a starting point for that method, and tells you why.',
+/** The free half of the feedback loop, under the logging row. */
+export const dialInCard = {
+  label: 'AFTER EVERY BREW',
+  pill: 'FREE',
+  body: 'Tag how the cup tasted and Dialed suggests one change for the next: bitter means grind coarser or brew cooler, sour means grind finer or go longer. Dialed+ adds AI dial-in, which reads your last three brews.',
 }
 
-export const maintenanceStatus = {
-  text: '2 maintenance tasks due',
-  link: 'GEAR ›',
+/*
+ * The parts of the app that sit around the loop rather than in it. Smaller
+ * than the loop's rows on purpose: they matter, but nobody downloads a coffee
+ * app for a descaling reminder.
+ */
+export const around = {
+  eyebrow: 'AROUND THE BAR',
+  heading: 'The rest of what you keep track of.',
+  cards: [
+    {
+      title: 'Gear and upkeep',
+      body: 'Backflush, descale, burr clean, filter cartridge. Set an interval once and Dialed reminds you on schedule. Each piece of gear shows how many of your recipes depend on it.',
+      image: { src: appGear, alt: 'Gear and maintenance screen' },
+    },
+    {
+      title: 'Activity',
+      body: 'Every brew in order, with the note you left about it: your streak, the week at a glance, and the change that finally fixed the sour shot.',
+      image: { src: appActivity, alt: 'Activity screen' },
+    },
+  ],
 }
 
 export const ai = {
   eyebrow: '✦ DIALED+ AI',
   heading: 'Help with the part that takes six cups.',
-  lede: 'Six AI features in Dialed+, and one AI recipe a month free with an account. Every one of them reads your actual bean, gear and recent brews, so a suggestion comes back as a setting on your grinder rather than generic advice.',
+  lede: 'Dialed+ has six AI features; these are the three you will lean on most. A free account gets one AI recipe a month. Each one reads your actual bean, gear and recent brews, so a suggestion comes back as a setting on your grinder rather than generic advice.',
 }
 
 /*
@@ -165,8 +212,12 @@ export const aiCards = [
 export const sharing = {
   eyebrow: 'SHARING',
   heading: "Hand a recipe over in the format they'll use.",
-  lede: 'Same recipe, three ways out of the app. Nothing to sign up for on the other end.',
+  lede: 'Same recipe, four ways out of the app. Nothing to sign up for on the other end.',
   formats: [
+    {
+      title: 'Share link',
+      body: 'A page anyone can open in a browser, and save into their own Dialed with a tap. Needs a free account to send.',
+    },
     {
       title: 'Social card',
       body: 'Square image with the cup, the beans and the numbers. 1080 × 1080, saved to Photos.',
@@ -197,12 +248,6 @@ export const sharing = {
     // scheme the way the app's own share sheet prints it.
     url: 'app.dialinyour.coffee/r/kenya-v60',
   },
-  metrics: [
-    { value: '21', label: 'day streak' },
-    { value: '12', label: 'brews this week' },
-    { value: '4', label: 'bags open' },
-  ],
-  caption: 'Activity keeps the count: what you brewed, when, and the note you left about it.',
 }
 
 export const pricing = {
@@ -279,11 +324,11 @@ export const faqs = [
   },
   {
     q: 'Which brew methods are covered?',
-    a: 'Espresso, pour over, AeroPress, Chemex and French press. Espresso recipes track yield and shot time; filter methods track water in and total brew time, with ratio presets for each.',
+    a: 'Espresso, pour over, AeroPress, Chemex, French press and cold brew. Espresso recipes track yield and shot time; filter methods track water in and total brew time, with ratio presets for each.',
   },
   {
-    q: 'How does the recipe suggestion work?',
-    a: 'It takes the roast level, process and origin of the bag you selected plus the method you are brewing, and fills the form with a dose, ratio, temperature, time and grind to start from. It is a starting point, not a verdict, so you adjust from the first cup.',
+    q: 'How does the AI recipe work?',
+    a: 'It takes the roast level, process and origin of the bag you selected plus the method you are brewing, and fills the form with a dose, ratio, temperature, time and grind to start from. It is a starting point, not a verdict, so you adjust from the first cup. A free account gets one a month; Dialed+ gets ten.',
   },
   {
     q: 'Can I get my recipes out of the app?',
@@ -309,7 +354,7 @@ export const footer = {
     {
       heading: 'APP',
       links: [
-        { label: 'Features', href: '/#features' },
+        { label: 'How it works', href: '/#how' },
         { label: 'Pricing', href: '/#pricing' },
         { label: 'AI features', href: '/#ai' },
         { label: 'Sharing', href: '/#sharing' },
