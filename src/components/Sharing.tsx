@@ -41,17 +41,6 @@ export function Sharing() {
             </dl>
             <div className={styles.url}>{card.url}</div>
           </div>
-
-          <div className={styles.metrics}>
-            {sharing.metrics.map((metric) => (
-              <div key={metric.label} className={styles.metric}>
-                <div className={styles.metricValue}>{metric.value}</div>
-                <div className={styles.metricLabel}>{metric.label}</div>
-              </div>
-            ))}
-          </div>
-
-          <p className={styles.caption}>{sharing.caption}</p>
         </div>
       </Container>
     </section>

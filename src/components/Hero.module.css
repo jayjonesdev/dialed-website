@@ -57,14 +57,15 @@
 }
 
 .back {
-  right: 10px;
+  left: 2px;
   top: 56px;
   width: 236px;
   border-radius: 23px;
+  opacity: 0.92;
 }
 
 .front {
-  left: 2px;
+  right: 10px;
   top: 0;
   width: 296px;
   border-radius: 28px;
@@ -90,13 +91,13 @@
   }
 
   .front {
-    left: 50%;
-    transform: translateX(-58%);
+    right: 50%;
+    transform: translateX(62%);
   }
 
   .back {
-    right: 50%;
-    transform: translateX(58%);
+    left: 50%;
+    transform: translateX(-90%);
   }
 }
 

@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
-import { MethodStrip } from './components/MethodStrip'
+import { HowItWorks } from './components/HowItWorks'
 import { Features } from './components/Features'
 import { AiSection } from './components/AiSection'
+import { Around } from './components/Around'
 import { Sharing } from './components/Sharing'
 import { Pricing } from './components/Pricing'
 import { Faq } from './components/Faq'
@@ -38,9 +39,10 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <MethodStrip />
+        <HowItWorks />
         <Features />
         <AiSection />
+        <Around />
         <Sharing />
         <Pricing />
         <Faq />

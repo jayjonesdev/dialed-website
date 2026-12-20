@@ -1,0 +1,88 @@
+.section {
+  padding-block: 88px;
+}
+
+.heading {
+  font-family: var(--fd);
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 26px 0;
+  overflow: hidden;
+}
+
+.title {
+  font-family: var(--fd);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--sub);
+  margin-top: 8px;
+  max-width: 440px;
+  text-wrap: pretty;
+}
+
+/* The top of the screen, fading into the card's bottom edge. */
+.shot {
+  margin-top: 24px;
+  height: 330px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.shot img {
+  width: 272px;
+  height: auto;
+  align-self: flex-start;
+  border-radius: 26px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-block: 56px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px 20px 0;
+  }
+
+  .shot {
+    height: 280px;
+  }
+
+  .shot img {
+    width: 240px;
+  }
+}

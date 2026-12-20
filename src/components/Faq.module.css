@@ -68,3 +68,8 @@
     padding-right: 4px;
   }
 }
+
+/* Centred like the pricing header above it. */
+.eyebrow {
+  text-align: center;
+}
